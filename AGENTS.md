@@ -28,3 +28,9 @@ use the editor.
   own key and store it in Secrets.
 - **Secrets.** Lovable manages them. Do not put secret values in the repo.
 <!-- LOVABLE:END -->
+
+## Project rules
+
+- Decisions are stored only in the browser's localStorage through `src/lib/decisions.ts`; no backend or sign-in. Why: explicit user requirement.
+- Read localStorage and today's date in `useEffect`, never during render. Why: pages are server-rendered and would mismatch.
+- Keep the code small: components in `src/components`, pure helpers in `src/lib/decisions.ts`, no new libraries unless needed. Why: user wants simple code.
