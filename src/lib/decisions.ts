@@ -12,12 +12,28 @@ export type Decision = {
 
 const STORAGE_KEY = "paatospaivakirja.decisions";
 
+/** True only if the value has every Decision field with the right type. */
+function isDecision(value: unknown): value is Decision {
+  if (typeof value !== "object" || value === null) return false;
+  const d = value as Record<string, unknown>;
+  return (
+    typeof d.id === "string" &&
+    typeof d.title === "string" &&
+    Array.isArray(d.options) &&
+    d.options.every((o) => typeof o === "string") &&
+    typeof d.chosen === "string" &&
+    typeof d.reason === "string" &&
+    typeof d.date === "string" &&
+    typeof d.createdAt === "number"
+  );
+}
+
 export function loadDecisions(): Decision[] {
   try {
     const raw = localStorage.getItem(STORAGE_KEY);
     if (!raw) return [];
     const parsed: unknown = JSON.parse(raw);
-    return Array.isArray(parsed) ? (parsed as Decision[]) : [];
+    return Array.isArray(parsed) ? parsed.filter(isDecision) : [];
   } catch {
     return [];
   }
